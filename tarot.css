@@ -285,11 +285,121 @@ body.tarot .hero h1 .f-hanja { letter-spacing: .3em; }
   letter-spacing: -.01em;
   margin: 0 0 4px;
 }
-.dr-text {
-  margin: 0 0 12px;
-  font-size: 14px;
+
+/* 카드 상징 */
+.dr-symbol {
+  margin: 0 0 18px;
+  padding: 13px 15px 14px;
+  border-radius: 14px;
+  background: #f7f0e0;
+  border: 1px solid #ecdcbc;
+  font-size: 13.5px;
   line-height: 1.72;
+  color: #4d3d26;
+}
+.dr-symbol::before {
+  content: "그림이 보여 주는 것";
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  color: #a1855c;
+  margin-bottom: 5px;
+}
+
+/* 해석 블록 */
+.dr-block + .dr-block { margin-top: 20px; }
+.dr-h {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  color: #8a4a0e;
+}
+.dr-h em {
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #6b563c;
+  background: #f3e8cf;
+  border-radius: 999px;
+  padding: 2px 9px;
+  letter-spacing: 0;
+}
+.dr-text {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.78;
   color: #33281a;
+}
+.dr-block--topic {
+  padding: 15px 16px 16px;
+  border-radius: 16px;
+  background: #fff8e9;
+  border: 1px solid #f0dcb4;
+}
+.dr-topic-text {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.78;
+  color: #33281a;
+}
+
+/* 다른 주제 */
+.dr-others { display: grid; gap: 11px; }
+.dr-other {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 10px;
+  align-items: start;
+  padding-top: 11px;
+  border-top: 1px dashed #e8d7b6;
+}
+.dr-other:first-child { border-top: 0; padding-top: 0; }
+.dr-other-name {
+  font-size: 12px;
+  font-weight: 800;
+  color: #a1855c;
+  padding-top: 2px;
+}
+.dr-other p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.68;
+  color: #5a4a33;
+}
+
+/* 오늘 할 일 / 피할 일 */
+.dr-tips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 20px;
+}
+.dr-tip {
+  padding: 13px 14px 14px;
+  border-radius: 14px;
+}
+.dr-tip--do { background: #f2f8f0; border: 1px solid #cfe4cb; }
+.dr-tip--avoid { background: #fdf4f1; border: 1px solid #efd6cb; }
+.dr-tip-tag {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  margin-bottom: 5px;
+}
+.dr-tip--do .dr-tip-tag { color: #3f7a3a; }
+.dr-tip--avoid .dr-tip-tag { color: #b0553a; }
+.dr-tip p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.68;
+  color: #3f3324;
 }
 .dr-advice {
   margin: 0;
@@ -496,6 +606,15 @@ body.tarot .hero h1 .f-hanja { letter-spacing: .3em; }
   .dr-visual .tarot-card { width: 132px; height: 198px; }
   .dr-visual .tarot-card .tc-front .nm { font-size: 12px; padding: 16px 3px 6px; }
   .dr-card, .cmp-top { grid-template-columns: 1fr; }
+  .dr-card { padding: 18px 14px 20px; gap: 14px; }
+  .dr-body h3 { font-size: 20px; }
+  .dr-symbol { font-size: 13px; line-height: 1.75; padding: 12px 13px 13px; }
+  .dr-text, .dr-topic-text { font-size: 14px; line-height: 1.82; }
+  .dr-block--topic { padding: 14px 13px 15px; }
+  .dr-other { grid-template-columns: 1fr; gap: 3px; padding-top: 12px; }
+  .dr-other-name { padding-top: 0; }
+  .dr-other p { font-size: 13px; line-height: 1.72; }
+  .dr-tips { grid-template-columns: 1fr; gap: 8px; margin-top: 18px; }
   .dr-visual { justify-items: center; justify-content: center; }
   .dr-visual .tarot-card { margin: 0 auto; }
   .cmp-grid { grid-template-columns: 1fr; }
