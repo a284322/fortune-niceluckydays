@@ -496,7 +496,7 @@ body.tarot .hero h1 .f-hanja { letter-spacing: .3em; }
   .dr-visual .tarot-card { width: 132px; height: 198px; }
   .dr-visual .tarot-card .tc-front .nm { font-size: 12px; padding: 16px 3px 6px; }
   .dr-card, .cmp-top { grid-template-columns: 1fr; }
-  .dr-visual { justify-items: center; }
+  .dr-visual { justify-items: center; justify-content: center; }
   .dr-visual .tarot-card { margin: 0 auto; }
   .cmp-grid { grid-template-columns: 1fr; }
   .score-ring { margin: 0 auto; }
