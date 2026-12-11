@@ -1050,22 +1050,11 @@
 
   function buildShare(r) {
     return '🔮 2027 정미년 신년운세\n'
-      + r.solar.y + '년 ' + r.solar.m + '월 ' + r.solar.d + '일생 · ' + ANIMAL[r.yearJi] + '띠 · ' + r.god.label + '\n'
       + '종합 ' + r.total + '점 — ' + r.keyword + '\n'
       + LUCK_META.map(function (m) { return m.name.replace('직장·사업운', '직장').replace('애정·대인운', '애정') + ' ' + r.scores[m.key]; }).join(' · ') + '\n'
       + '최고의 달 ' + r.goodMonths[0].month + '·' + r.goodMonths[1].month + '월 · 조심할 달 ' + r.badMonths[0].month + '·' + r.badMonths[1].month + '월\n'
       + '행운 ' + ELEM_LUCK[r.needElem].color + ' · ' + ELEM_LUCK[r.needElem].nums + ' · ' + ELEM_LUCK[r.needElem].dir + '\n'
-      + 'https://tools.niceluckydays.com/fortune.html';
-  }
-
-  function urlFor(r) {
-    var p = new URLSearchParams();
-    p.set('y', r.input.y); p.set('m', r.input.m); p.set('d', r.input.d);
-    p.set('c', r.input.isLunar ? 'l' : 's');
-    if (r.input.leap) p.set('l', '1');
-    p.set('g', r.input.gender);
-    p.set('h', r.input.hour);
-    return location.pathname + '?' + p.toString();
+      + 'https://fortune.niceluckydays.com/';
   }
 
   function submit(auto) {
@@ -1111,9 +1100,6 @@
 
     render(r);
 
-    if (!auto) {
-      try { history.replaceState(null, '', urlFor(r)); } catch (e) { /* 무시 */ }
-    }
     resultBox.scrollIntoView({ behavior: auto ? 'auto' : 'smooth', block: 'start' });
   }
 
@@ -1148,7 +1134,6 @@
     resultBox.hidden = true;
     current = null;
     toast.textContent = '';
-    try { history.replaceState(null, '', location.pathname); } catch (e) { /* 무시 */ }
     form.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
@@ -1170,7 +1155,7 @@
   $('fShare').addEventListener('click', function () {
     if (!current) return;
     var text = buildShare(current);
-    var url = location.origin + urlFor(current);
+    var url = 'https://fortune.niceluckydays.com/';
     if (navigator.share) {
       navigator.share({ title: '2027 정미년 신년운세', text: text, url: url }).catch(function () { });
     } else if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1183,23 +1168,5 @@
     }
   });
 
-  /* ---------- 초기화 + 공유 링크 복원 ---------- */
   buildSelects();
-
-  (function restore() {
-    var p = new URLSearchParams(location.search);
-    var y = p.get('y'), m = p.get('m'), d = p.get('d');
-    if (!y || !m || !d) return;
-    var c = p.get('c') === 'l' ? 'l' : 's';
-    setCal(c);
-    if (c === 'l' && p.get('l') === '1') leapInput.checked = true;
-    yearSel.value = String(parseInt(y, 10));
-    monthSel.value = String(parseInt(m, 10));
-    refreshDays();
-    daySel.value = String(parseInt(d, 10));
-    hourSel.value = String(parseInt(p.get('h') || '-1', 10));
-    var g = p.get('g');
-    if (g === 'm' || g === 'f') setGender(g);
-    if (state.gender) submit(true);
-  })();
 })();

@@ -148,15 +148,6 @@
 
     $('cmpResult').hidden = false;
 
-    // 공유 URL 갱신
-    var params = new URLSearchParams();
-    params.set('a', $('birthA').value);
-    params.set('b', $('birthB').value);
-    params.set('ac', cmp.a.lunar ? 'l' : 's');
-    params.set('bc', cmp.b.lunar ? 'l' : 's');
-    if ($('nameA').value) params.set('an', $('nameA').value);
-    if ($('nameB').value) params.set('bn', $('nameB').value);
-    history.replaceState(null, '', location.pathname + '?' + params.toString() + '#cmp');
   }
 
   $('cmpForm').addEventListener('submit', function (ev) {
@@ -201,9 +192,9 @@
   }
 
   $('shareBtn').addEventListener('click', function () {
-    var url = location.href;
+    var url = 'https://fortune.niceluckydays.com/compat.html#cmp';
     var title = '2027 정미년 궁합';
-    var text = ($('nameA').value || '나') + '와 ' + ($('nameB').value || '상대') + '의 2027년 궁합: ' + $('scoreNum').textContent;
+    var text = '2027년 궁합 점수: ' + $('scoreNum').textContent;
     if (navigator.share) {
       navigator.share({ title: title, text: text, url: url }).catch(function () {});
       return;
@@ -216,24 +207,4 @@
     }
   });
 
-  /* ---------------- 시작: 공유 링크로 들어온 경우 ---------------- */
-  var q = new URLSearchParams(location.search);
-  if (q.get('a') && q.get('b')) {
-    $('birthA').value = q.get('a');
-    $('birthB').value = q.get('b');
-    $('calA').value = q.get('ac') === 'l' ? 'l' : 's';
-    $('calB').value = q.get('bc') === 'l' ? 'l' : 's';
-    if (q.get('an')) $('nameA').value = q.get('an');
-    if (q.get('bn')) $('nameB').value = q.get('bn');
-    var a0 = personOf(q.get('a'), q.get('ac') === 'l');
-    var b0 = personOf(q.get('b'), q.get('bc') === 'l');
-    if (a0 && b0) {
-      cmp.a = a0; cmp.b = b0;
-      renderCmp();
-      var sA = document.querySelector('[data-cal-for="a"][data-cal="' + ($('calA').value === 'l' ? 'l' : 's') + '"]');
-      var sB = document.querySelector('[data-cal-for="b"][data-cal="' + ($('calB').value === 'l' ? 'l' : 's') + '"]');
-      if (sA) sA.classList.add('is-active');
-      if (sB) sB.classList.add('is-active');
-    }
-  }
 })();

@@ -537,15 +537,7 @@
       + '좋은 달 ' + r.good[0].month + '·' + r.good[1].month + '월 · 조심할 달 ' + r.bad[0].month + '·' + r.bad[1].month + '월\n'
       + '행운 번호 ' + r.balls.join(' ') + ' + ' + r.bonus + '\n'
       + '행운 ' + r.theme.color + ' · ' + r.theme.dir + '\n'
-      + 'https://tools.niceluckydays.com/tojeong.html';
-  }
-
-  function urlFor(r) {
-    var p = new URLSearchParams();
-    p.set('y', r.input.y); p.set('m', r.input.m); p.set('d', r.input.d);
-    p.set('c', r.input.isLunar ? 'l' : 's');
-    if (r.input.leap) p.set('l', '1');
-    return location.pathname + '?' + p.toString();
+      + 'https://fortune.niceluckydays.com/tojeong.html';
   }
 
   function submit(auto) {
@@ -585,7 +577,6 @@
       var top = resultBox.getBoundingClientRect().top + window.pageYOffset - 70;
       window.scrollTo({ top: top, behavior: 'smooth' });
     }
-    try { history.replaceState(null, '', urlFor(r)); } catch (e) { }
   }
 
   /* ---------- 이벤트 ---------- */
@@ -609,7 +600,6 @@
     refreshDays();
     showError('');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    try { history.replaceState(null, '', location.pathname); } catch (e) { }
   });
 
   $('tCopy').addEventListener('click', function () {
@@ -627,7 +617,7 @@
   $('tShare').addEventListener('click', function () {
     if (!current) return;
     var text = buildText(current);
-    var url = location.origin + urlFor(current);
+    var url = 'https://fortune.niceluckydays.com/tojeong.html';
     if (navigator.share) {
       navigator.share({ title: '2027 정미년 토정비결', text: text, url: url }).catch(function () { });
     } else {
@@ -638,17 +628,6 @@
     }
   });
 
-  /* ---------- 공유 URL로 들어온 경우 바로 계산 ---------- */
-  (function restore() {
-    buildSelects();
-    setCal('s');
-    var p = new URLSearchParams(location.search);
-    var y = p.get('y'), m = p.get('m'), d = p.get('d');
-    if (y && m && d) {
-      if (p.get('c') === 'l') setCal('l');
-      if (p.get('l') === '1') leapInput.checked = true;
-      yearSel.value = y; refreshDays(); monthSel.value = m; refreshDays(); daySel.value = d;
-      if (yearSel.value && monthSel.value && daySel.value) submit(true);
-    }
-  })();
+  buildSelects();
+  setCal('s');
 })();

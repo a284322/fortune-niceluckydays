@@ -2,6 +2,22 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin">
+<script>
+  // Remove old personalized link fields before analytics or other scripts run.
+  (function () {
+    var url = new URL(location.href);
+    var keys = ["a","b","ac","bc","an","bn"];
+    var changed = false;
+    keys.forEach(function (key) {
+      if (url.searchParams.has(key)) {
+        url.searchParams.delete(key);
+        changed = true;
+      }
+    });
+    if (changed) history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+  })();
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-63FN1MMFGN"></script>
 <script>
@@ -578,7 +594,7 @@
 </footer>
 
 <div class="share-toast" id="shareToast" role="status" aria-live="polite"></div>
-<script src="compat.js?v=20261211a" defer></script>
+<script src="compat.js?v=20261211privacy" defer></script>
 <script src="nav.js?v=20261211a" defer></script>
 </body>
 </html>
