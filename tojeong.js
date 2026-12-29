@@ -259,7 +259,7 @@
   function analyze(input) {
     var solar, lunar;
     if (input.isLunar) {
-      var s = K.toSolar(input.y, input.m, input.d);
+      var s = K.toSolar(input.y, input.m, input.d, !!input.leap);
       solar = { y: s.year, m: s.month, d: s.day };
       lunar = { y: input.y, m: input.m, d: input.d, leap: !!input.leap };
     } else {
@@ -371,7 +371,8 @@
     var y = parseInt(yearSel.value, 10);
     var m = parseInt(monthSel.value, 10);
     var keep = parseInt(daySel.value, 10);
-    var last = daysInMonth(y, m);
+    // 음력 2월에도 29·30일을 선택할 수 있게 하고, 없는 날짜는 제출 시 기존 isValid로 거른다.
+    var last = state.cal === 'l' ? 30 : daysInMonth(y, m);
     daySel.innerHTML = '';
     daySel.appendChild(opt('', '일'));
     for (var i = 1; i <= last; i++) daySel.appendChild(opt(i, i + '일'));
@@ -568,7 +569,7 @@
     try {
       r = analyze({ y: y, m: m, d: d, isLunar: isLunar, leap: leap });
     } catch (e) {
-      showError('날짜를 다시 확인해 주세요. 1890년부터 2050년 사이 생일을 지원합니다.');
+      showError('날짜를 다시 확인해 주세요. 출생연도는 1930년부터 2025년까지 선택할 수 있어요.');
       return;
     }
     render(r);

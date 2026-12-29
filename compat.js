@@ -143,8 +143,8 @@
     $('cmpYearB').innerHTML = '<strong>' + (b.name || '상대') + ' · ' + b.zodiac + '띠</strong> — ' + YEAR_LINE[b.z];
 
     var shiftNote = '';
-    if (a.shifted || b.shifted) shiftNote = ' 양력 1~2월 초 출생은 설날 이전이라 이전 해 띠로 계산했습니다.';
-    $('cmpFoot').textContent = '띠와 오행은 생년(음력 기준)으로 계산합니다.' + shiftNote + ' 재미로 보는 풀이이며, 두 사람의 관계를 정하는 기준은 아닙니다.';
+    if (a.shifted || b.shifted) shiftNote = ' 양력 1월 1일~2월 4일은 전년도 띠로 계산했습니다.';
+    $('cmpFoot').textContent = '음력은 입력 연도, 양력은 2월 5일을 연도 경계로 삼아 띠와 오행을 계산합니다.' + shiftNote + ' 재미로 보는 풀이이며, 두 사람의 관계를 정하는 기준은 아닙니다.';
 
     $('cmpResult').hidden = false;
 
